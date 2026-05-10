@@ -1,6 +1,6 @@
-Enunciado: Escribe un método en Java que lea un archivo de texto llamado "alumnos.txt",
-convierta el nombre de cada alumno a mayúsculas y lo escriba en un nuevo archivo llamado
-"alumnos_procesados.txt". Si ocurre un error, debe registrarse debidamente.
+//Enunciado: Escribe un método en Java que lea un archivo de texto llamado "alumnos.txt",
+//convierta el nombre de cada alumno a mayúsculas y lo escriba en un nuevo archivo llamado
+//"alumnos_procesados.txt". Si ocurre un error, debe registrarse debidamente.
 
 public static void main(String[] args) {
 
@@ -18,7 +18,7 @@ public static void main(String[] args) {
         e.printStackTrace();
         System.out.println("Error en el proceso")
     }
-    
+}
 
 Ahora igual pero con un stream
 
@@ -158,14 +158,15 @@ public class EmpleadoDAO{
 }finally{
     sesion.close();
     }
-}
+}}
+
 
 import org.Hibernate.*
 
 public class EmpleadoDAO{
     public guardarEmpleado (Empleado e){
     Transaccion tx = null;
-    Session sesion = Hibernate.getSessionFactory().openSession();
+    sesion = Hibernate.getSessionFactory().openSession();
     try{
         tx = session.beginTransaccion();
         session.save(e)
@@ -174,14 +175,82 @@ public class EmpleadoDAO{
             tx.rollback();
         }
         e.printStackTrace();
-    }finally{
+        }   finally{
         session.close();
+        }
     }
+}
+
+Ejercicio 5 BBOO Db4o (QBE y NaviveQuery);
+ 
+//Enunciado en una base de datos Db4o realiza dos consultas.
+
+//Primero utiliza QBE para buscar al alumno exacto llamado "Ana" . Despues,
+
+//Usa una Native Query(NQ) para buscar a todos los alumnos que sean mayores de edad y tengan:
+//Una nota media de 7
+
+
+import.com.db4o.*;
+
+public class ConsultasDb4o {
+
+    Db4oEmbedded.openFile("alumnos.db4o")
+
+     Allublic void buscarAlumnos(ObjectContainer db){
+        //BUSQUEDA QBE
+
+        //Creamos la plantilla vacia y rellenamos solo lo que queramos igualar
+        Alumno filtro = new Alumno();
+        filtro.setNombre("Ana");
+
+        //Guardamos en un <Set general de Objetos>los objetos que coinciden con nuestro filtro
+        
+        ObjectSet<Alumno> Resultados = db.queryByExample(filtro);
+
+        for(Alumno a: Resultados){
+            System.out.println("Encontrada " + a.getNombre())
+        }
+        //BUSQUEDA NATIVE QUERY
+
+        ObjectSet<Alumno> ResultadosNQ = db.query(new Predicate<Alumno>(){
+
+            public boolean match(Alumno a){
+
+                //Filtro de lo que buscamos aqui nos dara en la funcion si hay una coindidencia en bool
+                return a.getEdad() >= 18 && a.getNotaMedia() >7;
+            };
+            });
+
+            for (Alumno a : ResultadosNQ){
+                System.out.println("Encontrado" + a.getNombre() + "Nota:" + a.getNotaMedia())
+            }
+        }
+
+
+     }
+
+Ejercicio 6 Bases de datos Nativas XML (exist-db)
+
+//Escribe una consulta Xquery(FLWOR) que busque libros con un precio menos a 20€ 
+// y los devuelva ordenados por autor en un nuevo nodo XML
+
+(:Busqueda FLWOR en eXist-db :)
+
+for $x in doc("biblioteca.xml")//libro
+where $x/precio < 20
+order by $x/autor
+return
+    <resultado>
+        {$x/titulo}
+    </resultado>
+
+
 
 Ejercicio 2 XML con JAXB
 
-Dado un fichero XML consecionario.xml utiliza JAXB para el deserializado a objetos Java y mostrar 
-la matricula de cada coche.
+//Dado un fichero XML consecionario.xml utiliza JAXB para el deserializado a objetos Java y mostrar 
+//la matricula de cada coche.
 
 C- Contexto
 U -
