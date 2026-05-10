@@ -160,7 +160,23 @@ public class EmpleadoDAO{
     }
 }
 
+import org.Hibernate.*
 
+public class EmpleadoDAO{
+    public guardarEmpleado (Empleado e){
+    Transaccion tx = null;
+    Session sesion = Hibernate.getSessionFactory().openSession();
+    try{
+        tx = session.beginTransaccion();
+        session.save(e)
+    }catch(HibernateException e){
+        if (tx =! null){
+            tx.rollback();
+        }
+        e.printStackTrace();
+    }finally{
+        session.close();
+    }
 
 Ejercicio 2 XML con JAXB
 
